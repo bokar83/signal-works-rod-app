@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elevate · Your homepage title tag is empty.</title>
+<meta name="theme-color" content="#0A0E14">
+<style>
+  :root {
+    --ink: #0A0E14;
+    --ink-soft: #1A2030;
+    --steel: #2B3340;
+    --steel-soft: #475266;
+    --bone: #F4F1EB;
+    --paper: #FAF8F3;
+    --signal: #FF5E1A;
+    --signal-deep: #C44512;
+    --signal-soft: #FF8A5C;
+    --signal-ink: #8A2F0A;
+    --hair: rgba(43, 51, 64, 0.18);
+    --bad: #B82828;
+    --good: #1F7A3A;
+    --serif: 'Iowan Old Style', 'Palatino', 'Georgia', serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--sans); color: var(--ink); background: var(--paper); line-height: 1.5; font-size: 17px; padding-bottom: 4rem; }
+
+  .wrap { max-width: 720px; margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 4vw, 2.5rem); }
+
+  /* Brand strip */
+  .brand-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 2rem;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid var(--hair);
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--steel-soft);
+  }
+  .brand-strip .left { color: var(--signal-ink); font-weight: 600; }
+
+  /* H1 — the most persuasive sentence in the document */
+  h1.hook {
+    font-family: var(--serif);
+    font-size: clamp(1.85rem, 1.4rem + 2vw, 2.85rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+  h1.hook em {
+    color: var(--signal-ink);
+    font-style: italic;
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 94, 26, 0.4);
+    text-underline-offset: 6px;
+    text-decoration-thickness: 2px;
+  }
+
+  .lede {
+    font-family: var(--serif);
+    font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
+    line-height: 1.5;
+    color: var(--steel);
+    margin-bottom: 2.5rem;
+    max-width: 56ch;
+  }
+  .lede strong { color: var(--ink); font-weight: 600; }
+
+  /* Side-by-side phone screenshots */
+  .phones {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .phone {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .phone-frame {
+    border: 8px solid var(--ink);
+    border-radius: 22px;
+    overflow: hidden;
+    background: var(--ink);
+    box-shadow: 0 8px 32px rgba(10, 14, 20, 0.18);
+    aspect-ratio: 393 / 852;
+    position: relative;
+  }
+  .phone-frame img {
+    width: 100%; height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: top center;
+  }
+  .phone .label {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--steel-soft);
+    text-align: center;
+    margin-top: 0.4rem;
+  }
+  .phone .label.before { color: var(--bad); font-weight: 600; }
+  .phone .label.after { color: var(--good); font-weight: 600; }
+
+  .phone-caption {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--steel);
+    text-align: center;
+    margin: 1.25rem auto 2.5rem;
+    max-width: 50ch;
+    line-height: 1.45;
+  }
+  @media (max-width: 480px) {
+    .phones { grid-template-columns: 1fr; gap: 1.5rem; }
+  }
+
+  /* Verify-it-yourself proof block */
+  .proof {
+    background: #fff;
+    border: 1px solid var(--hair);
+    border-left: 4px solid var(--signal);
+    padding: 1.5rem 1.5rem 1.4rem;
+    margin-bottom: 2.5rem;
+  }
+  .proof h2 {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--signal-ink);
+    margin-bottom: 0.85rem;
+    font-weight: 600;
+  }
+  .proof p {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    line-height: 1.5;
+    color: var(--ink);
+    margin-bottom: 0.6rem;
+  }
+  .proof p:last-child { margin-bottom: 0; }
+  .proof code {
+    font-family: var(--mono);
+    font-size: 0.86em;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 0.1rem 0.4rem;
+    border-radius: 2px;
+    border: 1px solid var(--hair);
+  }
+  .proof .timing {
+    display: inline-block;
+    margin-left: 0.4rem;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--steel-soft);
+    letter-spacing: 0.05em;
+  }
+
+  /* Cost line */
+  .cost-line {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: var(--steel);
+    margin-bottom: 2.5rem;
+    max-width: 56ch;
+  }
+  .cost-line strong { color: var(--ink); font-weight: 600; }
+  .cost-line em { color: var(--signal-ink); font-style: italic; font-weight: 500; }
+
+  /* CTA — the one ask */
+  .cta {
+    background: var(--signal);
+    color: var(--ink);
+    padding: 2rem 2rem 1.85rem;
+    margin-bottom: 1.5rem;
+    border-radius: 4px;
+    box-shadow: 0 8px 32px rgba(255, 94, 26, 0.22);
+    position: relative;
+    overflow: hidden;
+  }
+  .cta::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at top right, rgba(10, 14, 20, 0.12), transparent 60%);
+    pointer-events: none;
+  }
+  .cta-eyebrow {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink);
+    opacity: 0.75;
+    margin-bottom: 0.6rem;
+    font-weight: 600;
+    position: relative;
+  }
+  .cta h2 {
+    font-family: var(--serif);
+    font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.85rem);
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 0.85rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    position: relative;
+  }
+  .cta h2 em { font-style: italic; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: rgba(10, 14, 20, 0.35); }
+  .cta-body {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    line-height: 1.5;
+    color: var(--ink);
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  .cta-body strong {
+    background: var(--ink);
+    color: var(--signal);
+    padding: 0.15rem 0.55rem;
+    font-family: var(--mono);
+    font-size: 0.95em;
+    font-weight: 600;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .cta-sig {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--ink);
+    line-height: 1.4;
+    position: relative;
+  }
+  .cta-sig-sub {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    opacity: 0.7;
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  /* Tap-to-call link for mobile readers */
+  .tap-call {
+    display: inline-block;
+    margin-top: 0.85rem;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    position: relative;
+  }
+  .tap-call:hover { opacity: 0.75; }
+
+  /* Deep-dive link */
+  .more {
+    text-align: center;
+    margin-top: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--hair);
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--steel-soft);
+    letter-spacing: 0.04em;
+  }
+  .more a {
+    color: var(--signal-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-weight: 600;
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--hair);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--steel-soft);
+    letter-spacing: 0.02em;
+    line-height: 1.6;
+    text-align: center;
+  }
+  footer a { color: var(--signal-ink); }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- BRAND STRIP -->
+  <div class="brand-strip">
+    <span class="left">Signal Works</span>
+    <span>2026-05-01 · Medford OR</span>
+  </div>
+
+  <!-- H1 — THE HOOK -->
+  <h1 class="hook">Rod, your homepage title tag is empty.<br><em>That alone is why "Medford roofer" doesn't rank Elevate on Google.</em></h1>
+
+  <p class="lede">
+    <strong>Right-click your homepage at elevatebuiltoregon.com → choose "View Page Source" → look at line 7.</strong> It reads <code style="font-family:var(--mono);font-size:0.92em;background:#fff;padding:0.15rem 0.4rem;border-radius:2px;border:1px solid #d8c7b8;">&lt;title&gt;&lt;/title&gt;</code> — completely empty. Search engines literally have no name for your page.
+  </p>
+
+  <!-- SIDE-BY-SIDE PHONE PROOF -->
+  <div class="phones">
+    <div class="phone">
+      <div class="phone-frame">
+        <img src="/validator-screenshots/before-phone.png" alt="Current elevatebuiltoregon.com homepage on iPhone — drone shot of a roof with the Elevate wordmark, no other content visible without scrolling">
+      </div>
+      <div class="label before">YOUR SITE TODAY</div>
+    </div>
+    <div class="phone">
+      <div class="phone-frame">
+        <img src="/validator-screenshots/after-phone.png" alt="Rebuilt elevatebuiltoregon.com homepage on iPhone — clear headline 'One builder. Roof to ADU to custom home.', trust line, two CTAs, phone number all visible on first screen">
+      </div>
+      <div class="label after">REBUILT, SAME DOMAIN</div>
+    </div>
+  </div>
+  <p class="phone-caption">Same business. Same domain. Same license number. Two weeks of work between them.</p>
+
+  <!-- VERIFY-YOURSELF PROOF -->
+  <div class="proof">
+    <h2>Verify any of this in 30 seconds</h2>
+    <p><strong>The empty title tag:</strong> right-click anywhere on elevatebuiltoregon.com → "View Page Source" → line 7 reads <code>&lt;title&gt;&lt;/title&gt;</code>. <span class="timing">10 seconds.</span></p>
+    <p><strong>The score gap:</strong> open Chrome → press F12 → click "Lighthouse" tab → click "Analyze page load." Same numbers we ran. <span class="timing">2 minutes.</span></p>
+    <p><strong>The rebuild:</strong> reply to this and I'll send you the live preview link to scroll through on your phone. <span class="timing">90 seconds.</span></p>
+  </div>
+
+  <!-- COST LINE -->
+  <p class="cost-line">
+    The fix: a rebuild that shows up everywhere your current site doesn't — Google search, ChatGPT recommendations, the moment a homeowner lands on the page. <strong>$500 setup + $497/month</strong> covering the build, the deploy, monthly upkeep, and a 30-day report on real lead lift. <em>Pays for itself within 90 days at the conservative case.</em>
+  </p>
+
+  <!-- THE ONE ASK -->
+  <div class="cta">
+    <div class="cta-eyebrow">If this is useful</div>
+    <h2>Want to see the rebuild <em>live on your phone?</em></h2>
+    <p class="cta-body">Text me one word — <strong>"site"</strong> — at <strong>801-888-1963</strong> and I'll send you the preview link. 90 seconds to scroll through over coffee. If it's worth your time, we book 15 minutes. If not, no follow-up, no pressure.</p>
+    <p class="cta-sig">— Boubacar<br><span class="cta-sig-sub">Signal Works · Catalyst Works Consulting</span></p>
+    <a href="tel:+18018881963" class="tap-call">Or tap to call: 801-888-1963</a>
+  </div>
+
+  <!-- DEEP-DIVE LINK -->
+  <p class="more">Want the full audit before deciding? <a href="/rod-validators-before-after.html">Open the deep-dive →</a> · 5 sections, real Lighthouse data, revenue math.</p>
+
+  <footer>
+    Audit method: Google Lighthouse v12 (Chrome built-in) · mobile · simulated 4G · run 2026-05-01<br>
+    Reproducible by anyone with Chrome in three clicks (F12 → Lighthouse tab → Analyze)<br>
+    Signal Works · Catalyst Works Consulting · 801-888-1963
+  </footer>
+
+</div>
+
+</body>
+</html>
